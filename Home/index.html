@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shale_Pizzazzz - Complete Solution</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Home-Style.css">
+</head>
+
+<body>
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Location Popup -->
+    <div class="popup-overlay" id="locationPopup">
+        <div class="location-popup">
+            <button class="popup-close" id="closeLocationPopup">&times;</button>
+            <h2 class="popup-title">Select Your Location</h2>
+            <div class="location-form">
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <select id="city" required>
+                        <option value="">Select a city</option>
+                        <option value="karachi">Karachi</option>
+                        <option value="islamabad">Islamabad</option>
+                        <option value="lahore">Lahore</option>
+                        <option value="multan">Multan</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="quetta">Quetta</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="area">Area</label>
+                    <select id="area" required disabled>
+                        <option value="">Select an area</option>
+                        <!-- Areas will be populated dynamically -->
+                    </select>
+                </div>
+                <button type="button" class="submit-btn" id="locationSubmit">Confirm Location</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Popup -->
+    <div class="popup-overlay" id="welcomePopup">
+        <div class="welcome-popup">
+            <button class="popup-close" id="closeWelcomePopup">&times;</button>
+            <h2 class="popup-title">Welcome to Shale_Pizzazzz!</h2>
+            <div class="welcome-image">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1080&q=80"
+                    alt="Welcome Offer">
+            </div>
+            <p>Enjoy 15% off your first order with code: WELCOME15</p>
+            <button type="button" class="submit-btn" id="welcomeSubmit">Start Ordering</button>
+        </div>
+    </div>
+
+    <script>
+        // Area data for each city
+        const cityAreas = {
+            karachi: ["Clifton", "DHA", "Gulshan-e-Iqbal", "North Nazimabad", "Saddar", "Gulistan-e-Johar"],
+            islamabad: ["F-6", "F-7", "F-8", "G-9", "G-10", "I-8"],
+            lahore: ["Gulberg", "Defence", "Model Town", "Johar Town", "Cantt", "Garden Town"],
+            multan: ["Bosan Road", "LMQ Road", "Shah Rukn-e-Alam", "Cantt", "Qila Kohna Qasim Bagh", "Shamsabad"],
+            hyderabad: ["Qasimabad", "Latifabad", "Hirabad", "Market Area", "Station Road", "Auto Bahn"],
+            quetta: ["Jinnah Town", "Samungli Road", "Airport Road", "Prince Road", "Sariab Road", "Mecongi Road"]
+        };
+
+        // Popup elements
+        const locationPopup = document.getElementById('locationPopup');
+        const welcomePopup = document.getElementById('welcomePopup');
+        const closeLocationPopup = document.getElementById('closeLocationPopup');
+        const closeWelcomePopup = document.getElementById('closeWelcomePopup');
+        const locationSubmit = document.getElementById('locationSubmit');
+        const welcomeSubmit = document.getElementById('welcomeSubmit');
+        const citySelect = document.getElementById('city');
+        const areaSelect = document.getElementById('area');
+
+        // Check if user has already selected location in this session
+        const hasSelectedLocation = sessionStorage.getItem('hasSelectedLocation');
+
+        // Show location popup if not already selected in this session
+        if (!hasSelectedLocation) {
+            // Use setTimeout to ensure DOM is fully loaded
+            setTimeout(() => {
+                locationPopup.classList.add('active');
+            }, 2000); // Show after 2 seconds
+        }
+
+        // City selection handler
+        citySelect.addEventListener('change', function () {
+            const selectedCity = this.value;
+            areaSelect.disabled = !selectedCity;
+
+            if (selectedCity) {
+                // Clear previous areas
+                areaSelect.innerHTML = '<option value="">Select an area</option>';
+
+                // Add areas for selected city
+                cityAreas[selectedCity].forEach(area => {
+                    const option = document.createElement('option');
+                    option.value = area.toLowerCase().replace(/\s+/g, '-');
+                    option.textContent = area;
+                    areaSelect.appendChild(option);
+                });
+            }
+        });
+
+        // Location form submission
+        locationSubmit.addEventListener('click', function () {
+            const city = citySelect.value;
+            const area = areaSelect.value;
+
+            if (!city || !area) {
+                alert('Please select both city and area');
+                return;
+            }
+
+            // Save location to sessionStorage
+            sessionStorage.setItem('userCity', city);
+            sessionStorage.setItem('userArea', area);
+            sessionStorage.setItem('hasSelectedLocation', 'true');
+
+            // Close location popup and show welcome popup
+            locationPopup.classList.remove('active');
+            welcomePopup.classList.add('active');
+        });
+
+        // Welcome popup handler
+        welcomeSubmit.addEventListener('click', function () {
+            welcomePopup.classList.remove('active');
+        });
+
+        // Close popup handlers
+        closeLocationPopup.addEventListener('click', function () {
+            locationPopup.classList.remove('active');
+            // Set a temporary flag to prevent popup from showing again in this session
+            sessionStorage.setItem('hasSelectedLocation', 'true');
+        });
+
+        closeWelcomePopup.addEventListener('click', function () {
+            welcomePopup.classList.remove('active');
+        });
+
+        // Close popup when clicking outside
+        document.querySelectorAll('.popup-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function (e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    if (this === locationPopup) {
+                        // Set a temporary flag to prevent popup from showing again in this session
+                        sessionStorage.setItem('hasSelectedLocation', 'true');
+                    }
+                }
+            });
+        });
+    </script>
+
+    <!-- Welcome Popup -->
+    <div class="popup-overlay" id="welcomePopup">
+        <div class="welcome-popup">
+            <button class="popup-close" id="closeWelcomePopup">&times;</button>
+            <h2 class="popup-title">Welcome to Shale_Pizzazzz!</h2>
+            <div class="welcome-image">
+                <img src="/Images/WELCOME Image.avif" alt="Welcome Offer">
+            </div>
+            <p>Enjoy 15% off your first order with code: WELCOME15</p>
+            <button type="button" class="submit-btn" id="welcomeSubmit">Start Ordering</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><a href="/Home/index.html" target="_blank"
+                style="text-decoration: none; color: inherit">Shale<span>_Pizzazzz</span></a></div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="/Home/index.html">Home</a>
+            <a href="/Menu/menupg.html">Menu</a>
+            <a href="/weekend-deals.html">Weekend Special</a>
+            <a href="/Combo-offers/combo.html">Combo Offers</a>
+        </div>
+
+        <!-- Cart + Mobile Menu -->
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <p>Total: <span id="cartTotal">PKR 0</span></p>
+            <button class="checkout-btn">Order Confirm</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Checkout Popup -->
+    <div class="popup-overlay" id="checkoutPopup">
+        <div class="checkout-popup">
+            <button class="popup-close" id="closeCheckoutPopup">&times;</button>
+            <h2 class="popup-title" id="checkoutTitle">Order Confirmation</h2>
+            <div class="checkout-content">
+                <i class="fas fa-check-circle" id="checkoutIcon"></i>
+                <p id="checkoutMessage">Your order has been received and will be delivered soon!</p>
+            </div>
+            <button type="button" class="submit-btn" id="checkoutConfirm">OK</button>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </div>
+
+    <!-- Go to Top Button -->
+    <button class="go-top-btn" id="goTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Artisan Pizza <br />With Attitude</h1>
+                <p class="hero-subtitle">
+                    Handcrafted pizzas with premium ingredients, baked to perfection in
+                    our stone-fired ovens.
+                </p>
+                <a href="#" class="btn" onclick="addToCart('Margherita Classica', 1099)">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu">
+        <div class="container">
+            <h2 class="section-title">Our <span>Menu</span></h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-img">
+                        <img src="/Images/Margherita Classica.avif" alt="Margherita Classica" />
+                    </div>
+                    <div class="menu-content">
+                        <h3 class="menu-title">Margherita Classica</h3>
+                        <p class="menu-desc">
+                            San Marzano tomatoes, fresh mozzarella, basil, extra virgin
+                            olive oil
+                        </p>
+                        <div class="menu-footer">
+                            <div class="menu-price">PKR 1,099</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Margherita Classica', 1099)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-img">
+                        <img src="/Images/Pepperoni Passion.avif" alt="Pepperoni Passion" />
+                    </div>
+                    <div class="menu-content">
+                        <h3 class="menu-title">Pepperoni Passion</h3>
+                        <p class="menu-desc">
+                            House-made pepperoni, mozzarella, tomato sauce, chili flakes
+                        </p>
+                        <div class="menu-footer">
+                            <div class="menu-price">PKR 1,299</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Pepperoni Passion', 1299)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-img">
+                        <img src="/Images/Truffle Delight pizza.avif" alt="Truffle Delight" />
+                    </div>
+                    <div class="menu-content">
+                        <h3 class="menu-title">Truffle Delight</h3>
+                        <p class="menu-desc">
+                            Wild mushrooms, truffle oil, fontina cheese, fresh thyme
+                        </p>
+                        <div class="menu-footer">
+                            <div class="menu-price">PKR 1,599</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Truffle Delight', 1599)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-img">
+                        <img src="/Images/Quattro Formaggi.avif" alt="Quattro Formaggi" />
+                    </div>
+                    <div class="menu-content">
+                        <h3 class="menu-title">Quattro Formaggi</h3>
+                        <p class="menu-desc">
+                            Mozzarella, gorgonzola, parmesan, ricotta, garlic-infused olive
+                            oil
+                        </p>
+                        <div class="menu-footer">
+                            <div class="menu-price">PKR 1,499</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Quattro Formaggi', 1499)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-img">
+                        <img src="/Images/Diavola.avif" alt="Diavola" />
+                    </div>
+                    <div class="menu-content">
+                        <h3 class="menu-title">Diavola</h3>
+                        <p class="menu-desc">
+                            Spicy salami, mozzarella, tomato sauce, chili oil, olives
+                        </p>
+                        <div class="menu-footer">
+                            <div class="menu-price">PKR 1,399</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Diavola', 1399)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-img">
+                        <img src="/Images/Vegetariana.avif" alt="Vegetariana" />
+                    </div>
+                    <div class="menu-content">
+                        <h3 class="menu-title">Vegetariana</h3>
+                        <p class="menu-desc">
+                            Bell peppers, zucchini, eggplant, olives, artichokes, mozzarella
+                        </p>
+                        <div class="menu-footer">
+                            <div class="menu-price">PKR 1,299</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Vegetariana', 1299)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View More Button -->
+            <a href="/Menu/menupg.html" class="view-more-btn">View More</a>
+        </div>
+    </section>
+
+    <!-- Specials Section -->
+    <section class="specials">
+        <div class="container">
+            <h2 class="section-title">Weekly <span>Specials</span></h2>
+            <div class="specials-grid">
+                <div class="special-item">
+                    <div class="special-overlay">
+                        <h3 class="special-title">Truffle Mushroom</h3>
+                        <p class="special-desc">
+                            Creamy truffle base, wild mushrooms, fontina cheese, fresh thyme
+                        </p>
+                        <div class="special-price">PKR 1,899</div>
+                    </div>
+                </div>
+
+                <div class="special-item">
+                    <div class="special-overlay">
+                        <h3 class="special-title">BBQ Chicken</h3>
+                        <p class="special-desc">
+                            Grilled chicken, tangy BBQ sauce, red onions, cilantro,
+                            mozzarella
+                        </p>
+                        <div class="special-price">PKR 1,699</div>
+                    </div>
+                </div>
+                <div class="special-item">
+                    <div class="special-overlay">
+                        <h3 class="special-title">Seafood Supreme</h3>
+                        <p class="special-desc">
+                            Shrimp, calamari, clams, garlic white sauce, parsley
+                        </p>
+                        <div class="special-price">PKR 1,999</div>
+                    </div>
+                </div>
+
+                <div class="special-item">
+                    <div class="special-overlay">
+                        <h3 class="special-title">Chicken Tikka</h3>
+                        <p class="special-desc">
+                            Spiced chicken tikka, onions, bell peppers, mozzarella, mint
+                            yogurt sauce
+                        </p>
+                        <div class="special-price">PKR 1,599</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Customer <span>Reviews</span></h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        Best pizza I've had outside of Italy! The crust is perfectly
+                        crispy and the ingredients are so fresh. The Truffle Delight is my
+                        favorite.
+                    </p>
+                    <div class="testimonial-author">Maria Rodriguez</div>
+                    <div class="testimonial-role">Food Blogger</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        The atmosphere is amazing and the pizza is even better. The weekly
+                        specials are always creative and delicious. Highly recommend!
+                    </p>
+                    <div class="testimonial-author">James Wilson</div>
+                    <div class="testimonial-role">Regular Customer</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        I'm from Naples and I can say this is authentic Italian pizza. The
+                        Margherita took me right back to my childhood. Perfetto!
+                    </p>
+                    <div class="testimonial-author">Luca Bianchi</div>
+                    <div class="testimonial-role">From Naples, Italy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shale_Pizzazzz</h3>
+                    <p>
+                        Artisan pizzas crafted with passion and the finest ingredients.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <!-- App Store Buttons -->
+                    <h3 style="margin-top: 20px;">Download Our App</h3>
+                    <div class="app-buttons">
+                        <a href="https://www.apple.com/app-store/" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="https://play.google.com/store/games?hl=en" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>Play Store</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/Franchise/franchise.html">Franchise Info</a></li>
+                        <li><a href="/Gallery/gallery.html">Gallery</a></li>
+                        <li><a href="#" id="menuDownloadBtn">Menu Download</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>More Links</h3>
+                    <ul>
+                        <li><a href="/Forms/contact.html">Contact Us</a></li>
+                        <li><a href="/Forms/complain.html">Complain</a></li>
+                        <li><a href="/Forms/feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="contact-links">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i><a
+                                href="https://www.google.com/maps/search/pizza+max+locations/@24.973379,66.9502016,12z?entry=ttu&g_ep=EgoyMDI5MDkwMi4wIKXMDSoASAFQAw%3D%3D"
+                                target="_blank" style="text-decoration: none; color: inherit"> Store Location</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:1234567890" style="text-decoration: none; color: inherit">
+                                (123) 456-7890
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i><a href="mailto:info@shalepizzazz.com"
+                                style="text-decoration: none; color: inherit">
+                                info@shalepizzazz.com
+                            </a>
+                        </li>
+                    </ul>
+                    <h3 style="margin-top: 20px">Hours</h3>
+                    <ul class="timing">
+                        <li>Monday - Thursday: 11am - 10pm</li>
+                        <li>Friday - Saturday: 11am - 11pm</li>
+                        <li>Sunday: 12pm - 9pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Shale_Pizzazzz Pizza. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/Home/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,219 @@
+.hero {
+            height: 60vh;
+            margin-top: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-dark {
+            background: var(--bg-tertiary);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            opacity: 0.8;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .category-tab {
+            padding: 15px 30px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .category-tab.active,
+        .category-tab:hover {
+            background: var(--accent-color);
+            color: var(--bg-primary);
+            border-color: var(--accent-color);
+        }
+
+        /* Offers Grid */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .offer-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .offer-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-10px);
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-color);
+            color: var(--bg-primary);
+            padding: 8px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .offer-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .offer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .offer-card:hover .offer-image img {
+            transform: scale(1.1);
+        }
+
+        .offer-content {
+            padding: 30px;
+        }
+
+        .offer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .offer-price {
+            color: var(--accent-color);
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .offer-items {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .offer-items li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            opacity: 0.8;
+            color: var(--text-secondary);
+        }
+
+        .offer-items li:before {
+            content: "•";
+            color: var(--accent-color);
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        .offer-cta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .offer-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--text-primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .offer-btn:hover {
+            background: var(--accent-color);
+            color: var(--bg-primary);
+        }
+
+        /* Animation for tab switching */
+        .offers-section {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .offers-section.active {
+            display: grid;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .category-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .category-tab {
+                width: 100%;
+                text-align: center;
+            }
+        }

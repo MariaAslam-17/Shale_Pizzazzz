@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shale_Pizzazzz - Weekend Deals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/Home/style.css">
+    <link rel="stylesheet" href="/Home/Home-Style.css">
+</head>
+
+<body>
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><a href="/Home/index.html" target="_blank"
+                style="text-decoration: none; color: inherit">Shale<span>_Pizzazzz</span></a></div>
+
+
+        <div class="nav-links" id="navLinks">
+            <a href="/Home/index.html">Home</a>
+            <a href="/Menu/menupg.html">Menu</a>
+            <a href="/weekend-deals.html">Weekend Special</a>
+            <a href="/Combo-offers/combo.html">Combo Offers</a>
+        </div>
+
+        <!-- Cart + Mobile Menu -->
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <p>Total: <span id="cartTotal">PKR 0</span></p>
+            <button class="checkout-btn">Order Confirm</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Checkout Popup -->
+    <div class="popup-overlay" id="checkoutPopup">
+        <div class="checkout-popup">
+            <button class="popup-close" id="closeCheckoutPopup">&times;</button>
+            <h2 class="popup-title" id="checkoutTitle">Order Confirmation</h2>
+            <div class="checkout-content">
+                <i class="fas fa-check-circle" id="checkoutIcon"></i>
+                <p id="checkoutMessage">Your order has been received and will be delivered soon!</p>
+            </div>
+            <button type="button" class="submit-btn" id="checkoutConfirm">OK</button>
+        </div>
+    </div>
+
+    <!-- Go to Top Button -->
+    <button class="go-top-btn" id="goTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Weekend <span style="color: #c19a6b;">Special Deals</span></h1>
+            <p class="hero-subtitle">Enjoy our exclusive weekend offers and save big on your favorite pizzas</p>
+        </div>
+    </section>
+
+    <!-- Weekend Deals Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Weekend <span>Special Offers</span></h2>
+            <p class="section-subtitle">Available every Friday, Saturday, and Sunday</p>
+
+            <!-- 2 Person Deals -->
+            <h3 class="S-deal-title"
+                style="font-family: 'Playfair Display', serif; font-size: 28px; margin: 50px 0 20px; position: relative; display: inline-block;">
+                2 Person Deals
+            </h3>
+
+            <div class="menu-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Mega Double Feast.jpeg" alt="Mega Double Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Mega Double Feast</h3>
+                        <p class="card-desc">2 Large Pizzas, 1 Garlic Bread, 1 Fries, 1 Liter Soft Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,299</div>
+                            <button class="card-btn" onclick="addToCart('Mega Double Feast', 2299)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Garlic Lovers Combo.avif" alt="Mega Double Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Garlic Lovers Combo</h3>
+                        <p class="card-desc">1 Large Pizza, 1 Garlic Bread, 6 Wings, 1.5L Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 1,899</div>
+                            <button class="card-btn" onclick="addToCart('Mega Double Feast', 1899)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Pasta & Pizza Lovers Deal.17" alt="Mega Double Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Pasta & Pizza Lovers Deal</h3>
+                        <p class="card-desc">1 Large Pizza, 1 Pasta Bowl, 6 Wings, 1 Liter Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,099</div>
+                            <button class="card-btn" onclick="addToCart('Pasta & Pizza Lovers Deal', 2099)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Cheesy Heaven Feast.avif" alt="Mega Double Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Cheesy Heaven Feast</h3>
+                        <p class="card-desc">2 Cheesy Pizzas, 1 Pasta, 6 Wings, 1 Liter Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,399</div>
+                            <button class="card-btn" onclick="addToCart('Cheesy Heaven Feast', 2399)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Spicy Wings Feast.avif" alt="Mega Double Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Spicy Wings Feast</h3>
+                        <p class="card-desc">1 Large Pizza, 12 Wings, 1 Cheesy Bread, 1.5L Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,299</div>
+                            <button class="card-btn" onclick="addToCart('Spicy Wings Feast', 2299)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Snack Attack Platter.jpeg" alt="Mega Double Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Snack Attack Platter</h3>
+                        <p class="card-desc">1 Medium Pizza, 1 Fries, 6 Nuggets, 1 Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 1,499</div>
+                            <button class="card-btn" onclick="addToCart('Snack Attack Platter', 1499)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3 Person Deals -->
+            <h3 class="S-deal-title"
+                style="font-family: 'Playfair Display', serif; font-size: 28px; margin: 50px 0 20px; position: relative; display: inline-block;">
+                3 Person Deals
+            </h3>
+
+            <div class="menu-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Triple Pizza Fiesta.avif" alt="Triple Pizza Fiesta" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Triple Pizza Fiesta</h3>
+                        <p class="card-desc">3 Medium Pizzas, 1 Cheesy Bread, 2 Drinks, 1 Fries.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,699</div>
+                            <button class="card-btn" onclick="addToCart('Triple Pizza Fiesta', 2699)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Cheesy Supreme Pack.jpg" alt="Triple Pizza Fiesta" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Cheesy Supreme Pack</h3>
+                        <p class="card-desc">2 Medium Pizzas, 1 Cheesy Bread, 6 Wings, 1.5L Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,099</div>
+                            <button class="card-btn" onclick="addToCart('Cheesy Supreme Pack', 2099)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Double Munch Combo.jpg" alt="Triple Pizza Fiesta" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Double Munch Combo</h3>
+                        <p class="card-desc">2 Medium Pizzas, 1 Pasta, 1 Garlic Bread, 1 Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,099</div>
+                            <button class="card-btn" onclick="addToCart('Double Munch Combo', 2099)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/WELCOME Image.avif" alt="Triple Pizza Fiesta" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Buy 2 Get 1 Loaded</h3>
+                        <p class="card-desc">2 Medium Pizzas, 1 Regular Pizza, 1 Garlic Bread, 1 Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,399</div>
+                            <button class="card-btn" onclick="addToCart('Buy 2 Get 1 Loaded', 2399)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- 4 Person Deals -->
+            <h3 class="S-deal-title"
+                style="font-family: 'Playfair Display', serif; font-size: 28px; margin: 50px 0 20px; position: relative; display: inline-block;">
+                4 Person Deals
+            </h3>
+
+            <div class="menu-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/XL Family Feast.avif" alt="XL Family Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">XL Family Feast</h3>
+                        <p class="card-desc">2 XL Pizzas, 12 Wings, 2 Garlic Breads, 2L Soft Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 3,199</div>
+                            <button class="card-btn" onclick="addToCart('XL Family Feast', 3199)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Party Mania Blast.avif" alt="XL Family Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Party Mania Blast</h3>
+                        <p class="card-desc">4 Medium Pizzas, 2 Fries, 2 Garlic Breads, 2L Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 3,499</div>
+                            <button class="card-btn" onclick="addToCart('Party Mania Blast', 3499)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Family Super Saver.avif" alt="XL Family Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Family Super Saver</h3>
+                        <p class="card-desc">3 Large Pizzas, 1 Pasta, 1 Garlic Bread, 1.5L Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 3,099</div>
+                            <button class="card-btn" onclick="addToCart('Family Super Saver', 3099)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Tandoori Treat Box.avif" alt="XL Family Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Tandoori Treat Box</h3>
+                        <p class="card-desc">2 Large Tandoori Pizzas, 1 Pasta, 6 Wings, 1.5L Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,599</div>
+                            <button class="card-btn" onclick="addToCart('Tandoori Treat Box', 2599)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Cheese Lovers Paradise.jpeg" alt="XL Family Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Cheese Lovers Paradise</h3>
+                        <p class="card-desc">1 XL Cheese Pizza, 1 Garlic Bread, 1 Pasta, 1.5L Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 2,499</div>
+                            <button class="card-btn" onclick="addToCart('Cheese Lovers Paradise', 2499)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="/Images/Ultimate Party Blast.jpg" alt="XL Family Feast" />
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Ultimate Party Blast</h3>
+                        <p class="card-desc">4 Large Pizzas, 2 Cheesy Breads, 2 Pasta Bowls, 2L Drink.</p>
+                        <div class="card-footer">
+                            <div class="card-price">PKR 4,199</div>
+                            <button class="card-btn" onclick="addToCart('Ultimate Party Blast', 4199)">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shale_Pizzazzz</h3>
+                    <p>
+                        Artisan pizzas crafted with passion and the finest ingredients.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <!-- App Store Buttons -->
+                    <h3 style="margin-top: 20px;">Download Our App</h3>
+                    <div class="app-buttons">
+                        <a href="https://www.apple.com/app-store/" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="https://play.google.com/store/games?hl=en" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>Play Store</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/Franchise/franchise.html">Franchise Info</a></li>
+                        <li><a href="/Gallery/gallery.html">Gallery</a></li>
+                        <li><a href="#" id="menuDownloadBtn">Menu Download</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>More Links</h3>
+                    <ul>
+                        <li><a href="/Forms/contact.html">Contact Us</a></li>
+                        <li><a href="/Forms/complain.html">Complain</a></li>
+                        <li><a href="/Forms/feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="contact-links">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i><a
+                                href="https://www.google.com/maps/search/pizza+max+locations/@24.973379,66.9502016,12z?entry=ttu&g_ep=EgoyMDI5MDkwMi4wIKXMDSoASAFQAw%3D%3D"
+                                target="_blank" style="text-decoration: none; color: inherit"> Store Location</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:1234567890" style="text-decoration: none; color: inherit">
+                                (123) 456-7890
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i><a href="mailto:info@shalepizzazz.com"
+                                style="text-decoration: none; color: inherit">
+                                info@shalepizzazz.com
+                            </a>
+                        </li>
+                    </ul>
+                    <h3 style="margin-top: 20px">Hours</h3>
+                    <ul class="timing">
+                        <li>Monday - Thursday: 11am - 10pm</li>
+                        <li>Friday - Saturday: 11am - 11pm</li>
+                        <li>Sunday: 12pm - 9pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Shale_Pizzazzz Pizza. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/Home/script.js"></script>
+</body>
+
+</html>

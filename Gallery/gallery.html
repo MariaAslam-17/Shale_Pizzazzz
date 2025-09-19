@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="gallery.css" />
+  <link rel="stylesheet" href="/Home/style.css">
+  <link rel="stylesheet" href="/Home/Home-Style.css">
+
+</head>
+
+<body>
+  <!-- Loading Animation -->
+  <div class="loader-wrapper" id="loader">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Theme Toggle Button -->
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon" id="themeIcon"></i>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo"><a href="/Home/index.html" target="_blank"
+        style="text-decoration: none; color: inherit">Shale<span>_Pizzazzz</span></a></div>
+
+
+    <div class="nav-links" id="navLinks">
+      <a href="/Home/index.html">Home</a>
+      <a href="/Menu/menupg.html">Menu</a>
+      <a href="/weekend-deals.html">Weekend Special</a>
+      <a href="/Combo-offers/combo.html">Combo Offers</a>
+    </div>
+
+    <!-- Cart + Mobile Menu -->
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartBtn">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-cart" id="closeCart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <p>Total: <span id="cartTotal">PKR 0</span></p>
+      <button class="checkout-btn">Order Confirm</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Checkout Popup -->
+  <div class="popup-overlay" id="checkoutPopup">
+    <div class="checkout-popup">
+      <button class="popup-close" id="closeCheckoutPopup">&times;</button>
+      <h2 class="popup-title" id="checkoutTitle">Order Confirmation</h2>
+      <div class="checkout-content">
+        <i class="fas fa-check-circle" id="checkoutIcon"></i>
+        <p id="checkoutMessage">Your order has been received and will be delivered soon!</p>
+      </div>
+      <button type="button" class="submit-btn" id="checkoutConfirm">OK</button>
+    </div>
+  </div>
+
+  <!-- Go to Top Button -->
+  <button class="go-top-btn" id="goTopBtn">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Hero Section -->
+
+  <div class="container">
+    <div class="gallery-header animate-in">
+      <h2>Our Gallery</h2>
+      <p>Take a visual journey through our delicious pizzas, behind-the-scenes magic, and the warm ambiance of Shale
+        Pizzazzz. Each image tells a story of passion, craftsmanship, and flavor.</p>
+    </div>
+
+    <div class="gallery-filter animate-in delay-1">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pizza">Pizzas</button>
+      <button class="filter-btn" data-filter="making">Making Process</button>
+      <button class="filter-btn" data-filter="ambiance">Restaurant Ambiance</button>
+    </div>
+
+
+    <div class="gallery-grid">
+      <!-- Pizza Images -->
+      <div class="gallery-item animate-in delay-1" data-category="pizza">
+        <img src="/Images/Iced Caramel Macchiato.jpeg" alt="Margherita Pizza">
+        <div class="item-category">Pizza</div>
+        <div class="item-overlay">
+          <div class="item-title">Classic Margherita</div>
+          <div class="item-desc">Fresh tomatoes, mozzarella, and basil on our signature crust</div>
+        </div>
+      </div>
+
+      <div class="gallery-item animate-in delay-2" data-category="pizza">
+        <img src="/Images/Classic Tiramisu.avif" alt="Pepperoni Pizza">
+        <div class="item-category">Pizza</div>
+        <div class="item-overlay">
+          <div class="item-title">Pepperoni Supreme</div>
+          <div class="item-desc">Double pepperoni with extra cheese and our special sauce</div>
+        </div>
+      </div>
+
+      <div class="gallery-item animate-in" data-category="pizza">
+        <img src="/Images/WELCOME Image.avif" alt="Truffle Pizza">
+        <div class="item-category">Pizza</div>
+        <div class="item-overlay">
+          <div class="item-title">Truffle Delight</div>
+          <div class="item-desc">White truffle oil, wild mushrooms, and aged cheese</div>
+        </div>
+      </div>
+
+      <!-- Making Process Images -->
+      <div class="gallery-item animate-in delay-1" data-category="making">
+        <img src="/Images/New York Cheesecake.avif" alt="Dough Preparation">
+        <div class="item-category">Making</div>
+        <div class="item-overlay">
+          <div class="item-title">Dough Preparation</div>
+          <div class="item-desc">Our chefs hand-kneading the dough to perfection</div>
+        </div>
+      </div>
+
+      <div class="gallery-item animate-in delay-2" data-category="making">
+        <img src="/Images/BBQ Glazed Wings.avif" alt="Topping Pizza">
+        <div class="item-category">Making</div>
+        <div class="item-overlay">
+          <div class="item-title">Artisan Toppings</div>
+          <div class="item-desc">Carefully selecting the freshest ingredients for your pizza</div>
+        </div>
+      </div>
+
+      <div class="gallery-item animate-in" data-category="making">
+        <img src="/Images/Fresh Lemonade.jpeg" alt="Wood-fired Oven">
+        <div class="item-category">Making</div>
+        <div class="item-overlay">
+          <div class="item-title">Wood-Fired Baking</div>
+          <div class="item-desc">Our traditional oven gives each pizza a unique flavor</div>
+        </div>
+      </div>
+
+      <!-- Ambiance Images -->
+      <div class="gallery-item animate-in delay-1" data-category="ambiance">
+        <img src="/Images/Gallery 1.avif" alt="Restaurant Interior">
+        <div class="item-category">Ambiance</div>
+        <div class="item-overlay">
+          <div class="item-title">Cozy Dining Area</div>
+          <div class="item-desc">Our warm and inviting restaurant interior</div>
+        </div>
+      </div>
+
+      <div class="gallery-item animate-in delay-2" data-category="ambiance">
+        <img src="/Images/Gallery 2.avif" alt="Restaurant Exterior">
+        <div class="item-category">Ambiance</div>
+        <div class="item-overlay">
+          <div class="item-title">Welcome to Shale Pizzazzz</div>
+          <div class="item-desc">Our charming exterior with outdoor seating</div>
+        </div>
+      </div>
+
+      <div class="gallery-item animate-in" data-category="ambiance">
+        <img src="/Images/Gallery 3.avif" alt="Dining Experience">
+        <div class="item-category">Ambiance</div>
+        <div class="item-overlay">
+          <div class="item-title">Evening Ambiance</div>
+          <div class="item-desc">The perfect atmosphere for a memorable dining experience</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-section animate-in delay-3">
+      <h3 class="video-title">Behind the Scenses: Our Pizza Making Process</h3>
+      <div class="video-container">
+        <video id="pizzaVideo" muted autoplay loop playsinline>
+          <source src="/video/gallary video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="mute-toggle" id="muteBtn">
+          <i class="fas fa-volume-mute"></i>
+        </div>
+      </div>
+
+      <p class="video-caption">Watch our master chefs create our signature pizzas from scratch in our open kitchen,
+        using traditional techniques and the finest ingredients.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Shale_Pizzazzz</h3>
+          <p>
+            Artisan pizzas crafted with passion and the finest ingredients.
+          </p>
+          <div class="social-icons">
+            <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+          </div>
+
+          <!-- App Store Buttons -->
+          <h3 style="margin-top: 20px;">Download Our App</h3>
+          <div class="app-buttons">
+            <a href="https://www.apple.com/app-store/" class="app-btn">
+              <i class="fab fa-apple"></i>
+              <span>App Store</span>
+            </a>
+            <a href="https://play.google.com/store/games?hl=en" class="app-btn">
+              <i class="fab fa-google-play"></i>
+              <span>Play Store</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/Franchise/franchise.html">Franchise Info</a></li>
+            <li><a href="/Gallery/gallery.html">Gallery</a></li>
+            <li><a href="#" id="menuDownloadBtn">Menu Download</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>More Links</h3>
+          <ul>
+            <li><a href="/Forms/contact.html">Contact Us</a></li>
+            <li><a href="/Forms/complain.html">Complain</a></li>
+            <li><a href="/Forms/feedback.html">Feedback</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <ul class="contact-links">
+            <li>
+              <i class="fas fa-map-marker-alt"></i><a
+                href="https://www.google.com/maps/search/pizza+max+locations/@24.973379,66.9502016,12z?entry=ttu&g_ep=EgoyMDI5MDkwMi4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank" style="text-decoration: none; color: inherit"> Store Location</a>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <a href="tel:1234567890" style="text-decoration: none; color: inherit">
+                (123) 456-7890
+              </a>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i><a href="mailto:info@shalepizzazz.com"
+                style="text-decoration: none; color: inherit">
+                info@shalepizzazz.com
+              </a>
+            </li>
+          </ul>
+          <h3 style="margin-top: 20px">Hours</h3>
+          <ul class="timing">
+            <li>Monday - Thursday: 11am - 10pm</li>
+            <li>Friday - Saturday: 11am - 11pm</li>
+            <li>Sunday: 12pm - 9pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2023 Shale_Pizzazzz Pizza. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/Home/script.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Cart Drawer
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const closeCart = document.getElementById('closeCart');
+    const cartItemsContainer = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartCount = document.getElementById('cartCount');
+
+    let cartItemsList = [];
+    let totalPrice = 0;
+
+    function updateCartUI() {
+      cartItemsContainer.innerHTML = "";
+      if (cartItemsList.length === 0) {
+        cartItemsContainer.innerHTML = `<p class="empty-cart">Your cart is empty.</p>`;
+        cartTotal.textContent = "PKR 0";
+        return;
+      }
+      cartItemsList.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML = `
+                    <span>${item.name} - PKR ${item.price}</span>
+                    <button onclick="removeFromCart(${index})">✖</button>
+                `;
+        cartItemsContainer.appendChild(div);
+      });
+      cartTotal.textContent = "PKR " + totalPrice;
+    }
+
+    function addToCart(name, price) {
+      cartItemsList.push({ name, price });
+      totalPrice += price;
+      cartCount.textContent = cartItemsList.length;
+      updateCartUI();
+
+      // Visual feedback for adding to cart
+      const buttons = document.querySelectorAll('.add-to-cart-btn');
+      buttons.forEach(btn => {
+        if (btn.textContent.includes(name.split(' ')[0])) {
+          btn.classList.add('added');
+          btn.innerHTML = '<i class="fas fa-check"></i> Added';
+          setTimeout(() => {
+            btn.classList.remove('added');
+            btn.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+          }, 2000);
+        }
+      });
+    }
+    window.addToCart = addToCart; // make it global
+
+    function removeFromCart(index) {
+      totalPrice -= cartItemsList[index].price;
+      cartItemsList.splice(index, 1);
+      cartCount.textContent = cartItemsList.length;
+      updateCartUI();
+    }
+    window.removeFromCart = removeFromCart; // make it global
+
+    cartBtn.addEventListener('click', () => {
+      cartDrawer.classList.add('active');
+      cartOverlay.classList.add('active');
+    });
+
+    closeCart.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      cartOverlay.classList.remove('active');
+    });
+
+    cartOverlay.addEventListener('click', () => {
+      cartDrawer.classList.remove('active');
+      cartOverlay.classList.remove('active');
+    });
+
+  </script>
+
+  <script>
+    // Wait for DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', function () {
+      // Filter functionality
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Remove active class from all buttons
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+
+          // Add active class to clicked button
+          button.classList.add('active');
+
+          const filter = button.getAttribute('data-filter');
+
+          galleryItems.forEach(item => {
+            if (filter === 'all' || item.getAttribute('data-category') === filter) {
+              item.style.display = 'block';
+              // Add slight delay for animation
+              setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0)';
+              }, 50);
+            } else {
+              item.style.opacity = '0';
+              item.style.transform = 'translateY(20px)';
+              // Wait for animation to complete before hiding
+              setTimeout(() => {
+                item.style.display = 'none';
+              }, 400);
+            }
+          });
+        });
+      });
+      // Video mute toggle
+      const video = document.getElementById('pizzaVideo');
+      const muteBtn = document.getElementById('muteBtn');
+
+      // Set video to loop
+      video.loop = true;
+      // Mute button functionality
+      muteBtn.addEventListener('click', function () {
+        if (video.muted) {
+          video.muted = false;
+          muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+        } else {
+          video.muted = true;
+          muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+        }
+      });
+      // Attempt to autoplay the video
+      video.play().catch(error => {
+        console.log("Autoplay prevented: ", error);
+      });
+
+      // Add intersection observer for animations
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+          }
+        });
+      }, observerOptions);
+
+      // Observe all elements with the animate-in class
+      document.querySelectorAll('.animate-in').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+
+</html>

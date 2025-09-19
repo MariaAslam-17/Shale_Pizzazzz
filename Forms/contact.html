@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shale_Pizzazzz - Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/Home/style.css">
+    <link rel="stylesheet" href="/Home/Home-Style.css">
+</head>
+
+<body>
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><a href="/Home/index.html" target="_blank"
+                style="text-decoration: none; color: inherit">Shale<span>_Pizzazzz</span></a></div>
+
+
+        <div class="nav-links" id="navLinks">
+            <a href="/Home/index.html">Home</a>
+            <a href="/Menu/menupg.html">Menu</a>
+            <a href="/weekend-deals.html">Weekend Special</a>
+            <a href="/Combo-offers/combo.html">Combo Offers</a>
+        </div>
+
+        <!-- Cart + Mobile Menu -->
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <p>Total: <span id="cartTotal">PKR 0</span></p>
+            <button class="checkout-btn">Order Confirm</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Order Confirm Popup -->
+    <div class="popup-overlay" id="checkoutPopup">
+        <div class="checkout-popup">
+            <button class="popup-close" id="closeCheckoutPopup">&times;</button>
+            <h2 class="popup-title" id="checkoutTitle">Order Confirmation</h2>
+            <div class="checkout-content">
+                <i class="fas fa-check-circle" id="checkoutIcon"></i>
+                <p id="checkoutMessage">Your order has been received and will be delivered soon!</p>
+            </div>
+            <button type="button" class="submit-btn" id="checkoutConfirm">OK</button>
+        </div>
+    </div>
+
+    <!-- Go to Top Button -->
+    <button class="go-top-btn" id="goTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Contact <span style="color: #c19a6b;">Shale_Pizzazzz</span></h1>
+            <p class="hero-subtitle">We'd love to hear from you. Get in touch with us!</p>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <h2 class="section-title">Contact <span>Us</span></h2>
+
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" id="name" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" id="subject" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" class="form-textarea" required></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">Send Message</button>
+                </form>
+            </div>
+
+            <div class="form-success" id="successMessage">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="success-title">Message Sent Successfully!</h3>
+                <p class="success-message">Thank you for contacting us. We'll get back to you as soon as possible.</p>
+                <a href="/Home/index.html" class="btn">Return to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our <span>Contact Information</span></h2>
+
+            <div class="contact-info-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px;">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="benefit-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="card-title">Address</h3>
+                        <p class="card-desc">123 Pizza Street, Food City, FC 12345</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <div class="benefit-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="card-title">Phone</h3>
+                        <p class="card-desc">(123) 456-7890</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <div class="benefit-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="card-title">Email</h3>
+                        <p class="card-desc">info@shalepizzazz.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shale_Pizzazzz</h3>
+                    <p>
+                        Artisan pizzas crafted with passion and the finest ingredients.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <!-- App Store Buttons -->
+                    <h3 style="margin-top: 20px;">Download Our App</h3>
+                    <div class="app-buttons">
+                        <a href="https://www.apple.com/app-store/" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="https://play.google.com/store/games?hl=en" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>Play Store</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/Franchise/franchise.html">Franchise Info</a></li>
+                        <li><a href="/Gallery/gallery.html">Gallery</a></li>
+                        <li><a href="#" id="menuDownloadBtn">Menu Download</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>More Links</h3>
+                    <ul>
+                        <li><a href="/Forms/contact.html">Contact Us</a></li>
+                        <li><a href="/Forms/complain.html">Complain</a></li>
+                        <li><a href="/Forms/feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="contact-links">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i><a
+                                href="https://www.google.com/maps/search/pizza+max+locations/@24.973379,66.9502016,12z?entry=ttu&g_ep=EgoyMDI5MDkwMi4wIKXMDSoASAFQAw%3D%3D"
+                                target="_blank" style="text-decoration: none; color: inherit"> Store Location</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:1234567890" style="text-decoration: none; color: inherit">
+                                (123) 456-7890
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i><a href="mailto:info@shalepizzazz.com"
+                                style="text-decoration: none; color: inherit">
+                                info@shalepizzazz.com
+                            </a>
+                        </li>
+                    </ul>
+                    <h3 style="margin-top: 20px">Hours</h3>
+                    <ul class="timing">
+                        <li>Monday - Thursday: 11am - 10pm</li>
+                        <li>Friday - Saturday: 11am - 11pm</li>
+                        <li>Sunday: 12pm - 9pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Shale_Pizzazzz Pizza. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/Home/script.js"></script>
+</body>
+
+</html>

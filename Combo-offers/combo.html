@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shale_Pizzazzz - Combo Offers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="combo.css">
+    <link rel="stylesheet" href="/Home/style.css">
+    <link rel="stylesheet" href="/Home/Home-Style.css">
+</head>
+
+<body>
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><a href="/Home/index.html" target="_blank"
+                style="text-decoration: none; color: inherit">Shale<span>_Pizzazzz</span></a></div>
+
+
+        <div class="nav-links" id="navLinks">
+            <a href="/Home/index.html">Home</a>
+                <a href="/Menu/menupg.html">Menu</a>
+            <a href="/weekend-deals.html">Weekend Special</a>
+            <a href="/Combo-offers/combo.html">Combo Offers</a>
+        </div>
+
+        <!-- Cart + Mobile Menu -->
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <p>Total: <span id="cartTotal">PKR 0</span></p>
+            <button class="checkout-btn">Order Confirm</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Checkout Popup -->
+    <div class="popup-overlay" id="checkoutPopup">
+        <div class="checkout-popup">
+            <button class="popup-close" id="closeCheckoutPopup">&times;</button>
+            <h2 class="popup-title" id="checkoutTitle">Order Confirmation</h2>
+            <div class="checkout-content">
+                <i class="fas fa-check-circle" id="checkoutIcon"></i>
+                <p id="checkoutMessage">Your order has been received and will be delivered soon!</p>
+            </div>
+            <button type="button" class="submit-btn" id="checkoutConfirm">OK</button>
+        </div>
+    </div>
+
+    <!-- Go to Top Button -->
+    <button class="go-top-btn" id="goTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Premium <span style="color: var(--accent-color);">Combo Offers</span></h1>
+            <p class="hero-subtitle">Indulge in our exclusive pizza combinations crafted for unforgettable moments</p>
+            <a href="#offers" class="btn">Explore Offers</a>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="section" id="offers">
+        <div class="container">
+            <h2 class="section-title">Curated <span>Pizza Experiences</span></h2>
+            <p class="section-subtitle">Discover our specially crafted combos designed to delight every palate and
+                occasion</p>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="family">Family Feasts</button>
+                <button class="category-tab" data-category="summer">Summer Specials</button>
+                <button class="category-tab" data-category="midnight">Midnight Madness</button>
+            </div>
+
+            <!-- Offers Container -->
+            <div class="offers-container">
+                <!-- Family Feast Offers -->
+                <div class="offers-grid offers-section active" id="family-offers">
+                    <!-- Family Feast 1 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Family Favorite</div>
+                        <div class="offer-image">
+                            <img src="/Images/Royal Family Feast.avif"
+                                alt="Royal Family Feast">
+                        </div>
+
+                        <div class="offer-content">
+                            <h3 class="offer-title">Royal Family Feast</h3>
+                            <div class="offer-price">PKR 3,999</div>
+                            <ul class="offer-items">
+                                <li>3 Large Pizzas</li>
+                                <li>12 Chicken Wings</li>
+                                <li>2 Garlic Breads</li>
+                                <li>2 Fries</li>
+                                <li>2 Liter Soft Drink</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Royal Family Feast', 3999)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Family Feast 2 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Cheesy Goodness</div>
+                        <div class="offer-image">
+                            <img src="/Images/Cheesy Family Platter.avif"
+                                alt="Cheesy Family Platter">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">Cheesy Family Platter</h3>
+                            <div class="offer-price">PKR 3,499</div>
+                            <ul class="offer-items">
+                                <li>2 XL Cheese Burst Pizzas</li>
+                                <li>1 Pasta Bowl</li>
+                                <li>1 Cheesy Bread</li>
+                                <li>2 Drinks (1.5L each)</li>
+                                <li>6 Nuggets</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Cheesy Family Platter', 3499)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Family Feast 3 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Supreme Selection</div>
+                        <div class="offer-image">
+                            <img src="/Images/Family Supreme Box.avif"
+                                alt="Family Supreme Box">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">Family Supreme Box</h3>
+                            <div class="offer-price">PKR 4,299</div>
+                            <ul class="offer-items">
+                                <li>4 Medium Pizzas</li>
+                                <li>8 BBQ Wings</li>
+                                <li>1 Pasta</li>
+                                <li>2 Garlic Breads</li>
+                                <li>1.5L Drink</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Family Supreme Box', 4299)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Family Feast 4 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Celebration Special</div>
+                        <div class="offer-image">
+                            <img src="/Images/Garlic Lovers Combo.avif"
+                                alt="Grand Family Celebration">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">Grand Family Celebration</h3>
+                            <div class="offer-price">PKR 4,699</div>
+                            <ul class="offer-items">
+                                <li>2 XL Pizzas</li>
+                                <li>2 Medium Pizzas</li>
+                                <li>12 Hot Wings</li>
+                                <li>1 Cheesy Bread</li>
+                                <li>2 Liter Pepsi</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Grand Family Celebration', 4699)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summer Special Offers -->
+                <div class="offers-grid offers-section" id="summer-offers">
+                    <!-- Summer Special 1 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Summer Special</div>
+                        <div class="offer-image">
+                            <img src="/Images/Mega Double Feast.jpeg"
+                                alt="Tropical Treat Combo">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">Tropical Treat Combo</h3>
+                            <div class="offer-price">PKR 2,999</div>
+                            <ul class="offer-items">
+                                <li>2 Large Pizzas</li>
+                                <li>1 Pasta Bowl</li>
+                                <li>1 Garlic Bread</li>
+                                <li>2 Iced Lemonades</li>
+                                <li>1 Fries</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Tropical Treat Combo', 2999)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summer Special 2 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Mango Magic</div>
+                        <div class="offer-image">
+                            <img src="/Images/Vegetariana.avif"
+                                alt="Mango Summer Feast">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">Mango Summer Feast</h3>
+                            <div class="offer-price">PKR 3,299</div>
+                            <ul class="offer-items">
+                                <li>3 Medium Pizzas</li>
+                                <li>1 Cheesy Bread</li>
+                                <li>1 Mango Mocktail Jug</li>
+                                <li>6 Chicken Wings</li>
+                                <li>1 Liter Drink</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Mango Summer Feast', 3299)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summer Special 3 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Cool Combo</div>
+                        <div class="offer-image">
+                            <img src="/Images/XL Family Feast.avif"
+                                alt="Chiller Delight Deal">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">Chiller Delight Deal</h3>
+                            <div class="offer-price">PKR 3,499</div>
+                            <ul class="offer-items">
+                                <li>2 XL Pizzas</li>
+                                <li>2 Fries</li>
+                                <li>1 Garlic Bread</li>
+                                <li>2 Large Cold Coffees</li>
+                                <li>1.5L Drink</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Chiller Delight Deal', 3499)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summer Special 4 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Summer Blast</div>
+                        <div class="offer-image">
+                            <img src="/Images/Grand Family Celebration.avif"
+                                alt="Summer Blast Box">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">Summer Blast Box</h3>
+                            <div class="offer-price">PKR 3,799</div>
+                            <ul class="offer-items">
+                                <li>2 Large Pizzas</li>
+                                <li>2 Medium Pizzas</li>
+                                <li>1 Strawberry Cooler Jug</li>
+                                <li>6 BBQ Wings</li>
+                                <li>2 Garlic Breads</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Summer Blast Box', 3799)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Midnight Madness Offers -->
+                <div class="offers-grid offers-section" id="midnight-offers">
+                    <!-- Midnight Madness 1 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Night Owl</div>
+                        <div class="offer-image">
+                            <img src="/Images/Cheesy Family Platter.avif"
+                                alt="Night Owl Combo">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">Night Owl Combo</h3>
+                            <div class="offer-price">PKR 2,799</div>
+                            <ul class="offer-items">
+                                <li>2 Large Pizzas</li>
+                                <li>1 Cheesy Garlic Bread</li>
+                                <li>1 Fries</li>
+                                <li>2 Energy Drinks</li>
+                                <li>6 Spicy Wings</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Night Owl Combo', 2799)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Midnight Madness 2 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Dark Hour</div>
+                        <div class="offer-image">
+                            <img src="/Images/Diavola.avif"
+                                alt="Dark Hour Feast">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">Dark Hour Feast</h3>
+                            <div class="offer-price">PKR 3,199</div>
+                            <ul class="offer-items">
+                                <li>3 Medium Pizzas</li>
+                                <li>1 Pasta Bowl</li>
+                                <li>12 Hot Wings</li>
+                                <li>1.5L Drink</li>
+                                <li>1 Brownie Dessert</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Dark Hour Feast', 3199)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Midnight Madness 3 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">After Hours</div>
+                        <div class="offer-image">
+                            <img src="/Images/Classic Tiramisu.avif"
+                                alt="After Hours Platter">
+                        </div>
+                        <div class="offer-content">
+                            <h3 class="offer-title">After Hours Platter</h3>
+                            <div class="offer-price">PKR 3,499</div>
+                            <ul class="offer-items">
+                                <li>2 XL Pizzas</li>
+                                <li>1 Pasta</li>
+                                <li>2 Garlic Breads</li>
+                                <li>2 Monster Energy Drinks</li>
+                                <li>8 Chicken Nuggets</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('After Hours Platter', 3499)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Midnight Madness 4 -->
+                    <div class="offer-card">
+                        <div class="offer-badge">Party Box</div>
+                        <div class="offer-image">
+                            <img src="/Images/BBQ Chicken Deluxe.avif"
+                                alt="Late Night Party Box">
+                        </div>
+
+                        <div class="offer-content">
+                            <h3 class="offer-title">Late Night Party Box</h3>
+                            <div class="offer-price">PKR 3,899</div>
+                            <ul class="offer-items">
+                                <li>4 Medium Pizzas</li>
+                                <li>12 BBQ Wings</li>
+                                <li>1 Pasta Bowl</li>
+                                <li>2 Garlic Breads</li>
+                                <li>1 Liter Drink</li>
+                            </ul>
+                            <div class="offer-cta">
+                                <button class="add-to-cart-btn" onclick="addToCart('Late Night Party Box', 3899)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shale_Pizzazzz</h3>
+                    <p>
+                        Artisan pizzas crafted with passion and the finest ingredients.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <!-- App Store Buttons -->
+                    <h3 style="margin-top: 20px;">Download Our App</h3>
+                    <div class="app-buttons">
+                        <a href="https://www.apple.com/app-store/" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="https://play.google.com/store/games?hl=en" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>Play Store</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/Franchise/franchise.html">Franchise Info</a></li>
+                        <li><a href="/Gallery/gallery.html">Gallery</a></li>
+             <li><a href="#" id="menuDownloadBtn">Menu Download</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>More Links</h3>
+                    <ul>
+                        <li><a href="/Forms/contact.html">Contact Us</a></li>
+                        <li><a href="/Forms/complain.html">Complain</a></li>
+                        <li><a href="/Forms/feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="contact-links">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i><a
+                                href="https://www.google.com/maps/search/pizza+max+locations/@24.973379,66.9502016,12z?entry=ttu&g_ep=EgoyMDI5MDkwMi.0IKXMDSoASAFQAw%3D%3D"
+                                target="_blank" style="text-decoration: none; color: inherit"> Store Location</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:1234567890" style="text-decoration: none; color: inherit">
+                                (123) 456-7890
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i><a href="mailto:info@shalepizzazz.com"
+                                style="text-decoration: none; color: inherit">
+                                info@shalepizzazz.com
+                            </a>
+                        </li>
+                    </ul>
+                    <h3 style="margin-top: 20px">Hours</h3>
+                    <ul class="timing">
+                        <li>Monday - Thursday: 11am - 10pm</li>
+                        <li>Friday - Saturday: 11am - 11pm</li>
+                        <li>Sunday: 12pm - 9pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Shale_Pizzazzz Pizza. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/Home/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Category tabs functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const offerSections = document.querySelectorAll('.offers-section');
+
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+
+                    // Hide all offer sections
+                    offerSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+
+                    // Show the selected offer section
+                    const category = this.getAttribute('data-category');
+                    const targetSection = document.getElementById(`${category}-offers`);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });            
+        });
+    </script>
+</body>
+
+</html>

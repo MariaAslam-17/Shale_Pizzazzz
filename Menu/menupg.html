@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shale_Pizzazzz - Menu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="/Home/style.css">
+    <link rel="stylesheet" href="/Home/Home-Style.css">
+
+    <style>
+        .hero {
+            height: 50vh;
+            margin-top: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .section-title span {
+            color: var(--accent-color);
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Menu Tabs */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .menu-tab {
+            padding: 15px 30px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-tab.active,
+        .menu-tab:hover {
+            background: var(--accent-color);
+            color: var(--bg-primary);
+            border-color: var(--accent-color);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        /* Menu Sections */
+        .menu-section {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .menu-section.active {
+            display: grid;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Menu Items */
+        .menu-item {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-color);
+            border-color: var(--accent-color);
+        }
+
+        .menu-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-item:hover .menu-img img {
+            transform: scale(1.05);
+        }
+
+        .menu-content {
+            padding: 20px;
+        }
+
+        .menu-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            color: var(--text-primary);
+        }
+
+        .menu-desc {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-price {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .add-to-cart-btn {
+            background: var(--accent-color);
+            color: var(--bg-primary);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #a67646;
+        }
+
+        .add-to-cart-btn.added {
+            background: #2e7d32;
+            color: var(--text-primary);
+        }
+
+        /* Dietary Indicators */
+        .dietary {
+            display: inline-block;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-left: 8px;
+            background: #2a2a2a;
+            color: white;
+        }
+
+        .veg {
+            background: #2e7d32;
+        }
+
+        .spicy {
+            background: #d32f2f;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-title {
+                font-size: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 40px;
+            }
+
+            .menu-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .menu-tab {
+                width: 100%;
+                text-align: center;
+            }
+
+            .menu-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .add-to-cart-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><a href="/Home/index.html" target="_blank"
+                style="text-decoration: none; color: inherit">Shale<span>_Pizzazzz</span></a></div>
+
+
+        <div class="nav-links" id="navLinks">
+            <a href="/Home/index.html">Home</a>
+            <a href="/Menu/menupg.html">Menu</a>
+            <a href="/weekend-deals.html">Weekend Special</a>
+            <a href="/Combo-offers/combo.html">Combo Offers</a>
+        </div>
+
+        <!-- Cart + Mobile Menu -->
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <p>Total: <span id="cartTotal">PKR 0</span></p>
+            <button class="checkout-btn">Order Confirm</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Checkout Popup -->
+    <div class="popup-overlay" id="checkoutPopup">
+        <div class="checkout-popup">
+            <button class="popup-close" id="closeCheckoutPopup">&times;</button>
+            <h2 class="popup-title" id="checkoutTitle">Order Confirmation</h2>
+            <div class="checkout-content">
+                <i class="fas fa-check-circle" id="checkoutIcon"></i>
+                <p id="checkoutMessage">Your order has been received and will be delivered soon!</p>
+            </div>
+            <button type="button" class="submit-btn" id="checkoutConfirm">OK</button>
+        </div>
+    </div>
+
+    <!-- Go to Top Button -->
+    <button class="go-top-btn" id="goTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Premium <span style="color: var(--accent-color);">Menu</span></h1>
+            <p class="hero-subtitle">Discover our artisan creations crafted with the finest ingredients</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our <span>Culinary Offerings</span></h2>
+            <p class="section-subtitle">Each dish is carefully crafted with premium ingredients and authentic recipes
+            </p>
+
+            <!-- Menu Tabs -->
+            <div class="menu-tabs">
+                <button class="menu-tab active" data-category="starters">Starters</button>
+                <button class="menu-tab" data-category="pizzas">Artisan Pizzas</button>
+                <button class="menu-tab" data-category="desserts">Desserts</button>
+                <button class="menu-tab" data-category="beverages">Beverages</button>
+            </div>
+
+            <!-- Menu Container -->
+            <div class="menu-container">
+                <!-- Starters Section -->
+                <div class="menu-grid menu-section active" id="starters-section">
+                    <!-- Starter 1 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Truffle Garlic Bread.avif" alt="Garlic Bread">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Truffle Garlic Bread <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Artisan bread infused with black truffle oil, roasted garlic, and
+                                fresh herbs</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 550</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Truffle Garlic Bread', 550)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Starter 2 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/BBQ Glazed Wings.avif" alt="Chicken Wings">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">BBQ Glazed Wings <span class="dietary spicy">SPICY</span></h3>
+                            <p class="menu-desc">Crispy chicken wings glazed with our signature BBQ sauce, served
+                                with ranch dip</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 850</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('BBQ Glazed Wings', 850)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Starter 3 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Crispy Mozzarella Sticks.AVIF" alt="Mozzarella Sticks">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Crispy Mozzarella Sticks <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Golden fried mozzarella served with marinara sauce</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 650</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Crispy Mozzarella Sticks', 650)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Starter 4 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Tomato Basil Bruschetta.avif" alt="Bruschetta">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Tomato Basil Bruschetta <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Toasted bread topped with fresh tomatoes, basil, garlic, and extra
+                                virgin olive oil</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 600</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Tomato Basil Bruschetta', 600)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizzas Section -->
+                <div class="menu-grid menu-section" id="pizzas-section">
+                    <!-- Pizza 1 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Truffle Delight pizza.avif" alt="Margherita Pizza">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Truffle Margherita <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">San Marzano tomatoes, fresh mozzarella, basil, and black truffle oil
+                            </p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 1,450</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Truffle Margherita', 1450)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pizza 2 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Margherita Classica.avif" alt="Pepperoni Pizza">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Pepperoni Supreme <span class="dietary spicy">SPICY</span></h3>
+                            <p class="menu-desc">Double pepperoni, mozzarella, and our signature tomato sauce</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 1,650</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Pepperoni Supreme', 1650)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pizza 3 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/BBQ Chicken Deluxe.avif" alt="BBQ Chicken Pizza">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">BBQ Chicken Deluxe</h3>
+                            <p class="menu-desc">Grilled chicken, red onions, cilantro, and our signature BBQ sauce</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 1,750</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('BBQ Chicken Deluxe', 1750)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pizza 4 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Pepperoni Passion.avif" alt="Vegetarian Pizza">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Garden Fresh <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Bell peppers, mushrooms, olives, onions, and fresh tomatoes</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 1,550</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Garden Fresh Pizza', 1550)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts Section -->
+                <div class="menu-grid menu-section" id="desserts-section">
+                    <!-- Dessert 1 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Classic Tiramisu.avif" alt="Tiramisu">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Classic Tiramisu <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Layers of coffee-soaked ladyfingers and mascarpone cream</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 750</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Classic Tiramisu', 750)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dessert 2 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Chocolate Lava Cake.avif" alt="Chocolate Lava Cake">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Chocolate Lava Cake <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Warm chocolate cake with a molten center, served with vanilla ice cream
+                            </p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 650</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Chocolate Lava Cake', 650)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dessert 3 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/New York Cheesecake.avif" alt="Cheesecake">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">New York Cheesecake <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Creamy cheesecake with a graham cracker crust and berry compote</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 700</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('New York Cheesecake', 700)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dessert 4 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Sicilian Cannoli.jpeg" alt="Cannoli">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Sicilian Cannoli <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Crispy shells filled with sweet ricotta cream and chocolate chips</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 600</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Sicilian Cannoli', 600)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beverages Section -->
+                <div class="menu-grid menu-section" id="beverages-section">
+                    <!-- Beverage 1 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Italian Sodas.jpeg" alt="Italian Soda">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Italian Sodas <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Refreshing sparkling water with your choice of flavor syrup</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 450</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Italian Sodas', 450)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beverage 2 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Fresh Lemonade.jpeg" alt="Fresh Lemonade">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Fresh Lemonade <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Freshly squeezed lemons with a hint of mint and honey</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 400</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Fresh Lemonade', 400)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beverage 3 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Iced Caramel Macchiato.jpeg" alt="Iced Coffee">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Iced Caramel Macchiato <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Espresso, milk, vanilla syrup, and caramel drizzle over ice</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 550</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Iced Caramel Macchiato', 550)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beverage 4 -->
+                    <div class="menu-item">
+                        <div class="menu-img">
+                            <img src="/Images/Gourmet Milkshakes.avif" alt="Milkshake">
+                        </div>
+                        <div class="menu-content">
+                            <h3 class="menu-title">Gourmet Milkshakes <span class="dietary veg">VEG</span></h3>
+                            <p class="menu-desc">Creamy milkshakes available in chocolate, vanilla, or strawberry</p>
+                            <div class="menu-footer">
+                                <div class="menu-price">PKR 650</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('Gourmet Milkshakes', 650)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shale_Pizzazzz</h3>
+                    <p>
+                        Artisan pizzas crafted with passion and the finest ingredients.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <!-- App Store Buttons -->
+                    <h3 style="margin-top: 20px;">Download Our App</h3>
+                    <div class="app-buttons">
+                        <a href="https://www.apple.com/app-store/" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="https://play.google.com/store/games?hl=en" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>Play Store</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/Franchise/franchise.html">Franchise Info</a></li>
+                        <li><a href="/Gallery/gallery.html">Gallery</a></li>
+                        <li><a href="#" id="menuDownloadBtn">Menu Download</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>More Links</h3>
+                    <ul>
+                        <li><a href="/Forms/contact.html">Contact Us</a></li>
+                        <li><a href="/Forms/complain.html">Complain</a></li>
+                        <li><a href="/Forms/feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="contact-links">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i><a
+                                href="https://www.google.com/maps/search/pizza+max+locations/@24.973379,66.9502016,12z?entry=ttu&g_ep=EgoyMDI5MDkwMi.0IKXMDSoASAFQAw%3D%3D"
+                                target="_blank" style="text-decoration: none; color: inherit"> Store Location</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:1234567890" style="text-decoration: none; color: inherit">
+                                (123) 456-7890
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i><a href="mailto:info@shalepizzazz.com"
+                                style="text-decoration: none; color: inherit">
+                                info@shalepizzazz.com
+                            </a>
+                        </li>
+                    </ul>
+                    <h3 style="margin-top: 20px">Hours</h3>
+                    <ul class="timing">
+                        <li>Monday - Thursday: 11am - 10pm</li>
+                        <li>Friday - Saturday: 11am - 11pm</li>
+                        <li>Sunday: 12pm - 9pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Shale_Pizzazzz Pizza. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/Home/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Menu tabs functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuTabs = document.querySelectorAll('.menu-tab');
+            const menuSections = document.querySelectorAll('.menu-section');
+
+            menuTabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    // Remove active class from all tabs
+                    menuTabs.forEach(t => t.classList.remove('active'));
+
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+
+                    // Hide all menu sections
+                    menuSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+
+                    // Show the selected menu section
+                    const category = this.getAttribute('data-category');
+                    const targetSection = document.getElementById(`${category}-section`);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

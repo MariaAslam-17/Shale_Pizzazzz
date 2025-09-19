@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shale_Pizzazzz - Franchise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="franchisee.css">
+    <link rel="stylesheet" href="/Home/style.css">
+    <link rel="stylesheet" href="/Home/Home-Style.css">
+
+    <style>
+        /* Additional CSS for hero text alignment */
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Ensure theme works for all elements */
+        .section-dark {
+            background: var(--bg-secondary);
+        }
+
+        .benefit-card,
+        .testimonial-card,
+        .form-container {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .benefit-card:hover {
+            border-color: var(--accent-color);
+        }
+
+        .benefit-icon,
+        .step-number {
+            color: var(--accent-color);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><a href="/Home/index.html" target="_blank"
+                style="text-decoration: none; color: inherit">Shale<span>_Pizzazzz</span></a></div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="/Home/index.html">Home</a>
+            <a href="/Menu/menupg.html">Menu</a>
+            <a href="/weekend-deals.html">Weekend Special</a>
+            <a href="/Combo-offers/combo.html">Combo Offers</a>
+        </div>
+
+        <!-- Cart + Mobile Menu -->
+        <div class="nav-actions">
+            <button class="cart-btn" id="cartBtn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <p>Total: <span id="cartTotal">PKR 0</span></p>
+            <button class="checkout-btn">Order Confirm</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Checkout Popup -->
+    <div class="popup-overlay" id="checkoutPopup">
+        <div class="checkout-popup">
+            <button class="popup-close" id="closeCheckoutPopup">&times;</button>
+            <h2 class="popup-title" id="checkoutTitle">Order Confirmation</h2>
+            <div class="checkout-content">
+                <i class="fas fa-check-circle" id="checkoutIcon"></i>
+                <p id="checkoutMessage">Your order has been received and will be delivered soon!</p>
+            </div>
+            <button type="button" class="submit-btn" id="checkoutConfirm">OK</button>
+        </div>
+    </div>
+
+    <!-- Go to Top Button -->
+    <button class="go-top-btn" id="goTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Franchise With <span style="color: #c19a6b;">Shale_Pizzazzz</span></h1>
+            <p class="hero-subtitle">Join our premium pizza franchise and bring authentic artisan pizza to your
+                community</p>
+            <a href="#inquiry" class="btn">Request Franchise Information</a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Why <span>Choose Us</span></h2>
+            <p class="section-subtitle">We offer a proven business model with premium positioning in the competitive
+                pizza market</p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="benefit-title">Proven Business Model</h3>
+                    <p class="benefit-desc">Leverage our successful operational systems, marketing strategies, and brand
+                        recognition.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="benefit-title">Comprehensive Training</h3>
+                    <p class="benefit-desc">Receive extensive training in operations, management, and our unique pizza
+                        crafting techniques.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3 class="benefit-title">Marketing Support</h3>
+                    <p class="benefit-desc">Benefit from national marketing campaigns and localized support to drive
+                        customers to your location.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">The <span>Franchise Process</span></h2>
+            <p class="section-subtitle">Our streamlined process makes joining the Shale_Pizzazzz family straightforward
+                and efficient</p>
+
+            <div class="process-container">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Initial Inquiry</h3>
+                        <p class="step-desc">Submit our franchise inquiry form to begin the conversation. Our team will
+                            contact you to discuss opportunities and answer preliminary questions.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Discovery Meeting</h3>
+                        <p class="step-desc">Meet with our franchise team to learn more about the brand, values, and
+                            what it takes to become a successful Shale_Pizzazzz franchisee.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Review Documentation</h3>
+                        <p class="step-desc">Receive and review our Franchise Disclosure Document (FDD) detailing the
+                            investment, obligations, and franchise system.</p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Approval & Onboarding</h3>
+                        <p class="step-desc">Once approved, begin our comprehensive training program and start planning
+                            your store launch with our support team.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Current Franchisee <span>Experiences</span></h2>
+            <p class="section-subtitle">Hear from our successful franchise partners around the country</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Opening my Shale_Pizzazzz franchise was the best business decision I've
+                        made. The training and support exceeded my expectations, and the brand recognition brings
+                        customers in the door.</p>
+                    <div class="testimonial-author">Ahmed R.</div>
+                    <div class="testimonial-role">Lahore Franchise Owner</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The corporate team truly cares about franchisee success. They're always
+                        available to provide guidance and have created systems that make operations smooth and
+                        efficient.</p>
+                    <div class="testimonial-author">Fatima S.</div>
+                    <div class="testimonial-role">Islamabad Franchise Owner</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Even during challenging economic times, our Shale_Pizzazzz location has
+                        remained profitable. The brand's premium positioning attracts customers who appreciate quality.
+                    </p>
+                    <div class="testimonial-author">Bilal K.</div>
+                    <div class="testimonial-role">Karachi Franchise Owner</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The initial investment was substantial, but the return has been
+                        excellent. The business model works, and customers love our authentic, high-quality pizzas.</p>
+                    <div class="testimonial-author">Zainab M.</div>
+                    <div class="testimonial-role">Faisalabad Franchise Owner</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="inquiry">
+        <div class="container">
+            <h2 class="section-title">Franchise <span>Inquiry Form</span></h2>
+            <p class="section-subtitle">Complete the form below to receive our franchise information package</p>
+
+            <div class="form-container" id="inquiryForm">
+                <h3 class="form-title">Request Information</h3>
+                <form id="franchiseForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" id="firstName" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" id="lastName" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city" class="form-label">City</label>
+                            <input type="text" id="city" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" id="country" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="investment" class="form-label">Investment Range</label>
+                        <select id="investment" class="form-select" required>
+                            <option value="">Select Investment Range</option>
+                            <option value="5-10">PKR 5-10 million</option>
+                            <option value="10-15">PKR 10-15 million</option>
+                            <option value="15-20">PKR 15-20 million</option>
+                            <option value="20+">PKR 20+ million</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience" class="form-label">Previous Business Experience</label>
+                        <textarea id="experience" class="form-textarea"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeline" class="form-label">Expected Timeline to Open</label>
+                        <select id="timeline" class="form-select" required>
+                            <option value="">Select Timeline</option>
+                            <option value="3-6">3-6 months</option>
+                            <option value="6-12">6-12 months</option>
+                            <option value="12-18">12-18 months</option>
+                            <option value="18+">18+ months</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="form-submit">Submit Information Request</button>
+                </form>
+            </div>
+
+            <div class="form-success" id="successMessage">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="success-title">Thank You For Your Interest!</h3>
+                <p class="success-message">We have received your franchise inquiry and will contact you within 2
+                    business days to discuss opportunities with Shale_Pizzazzz.</p>
+                <a href="#" class="btn">Return to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shale_Pizzazzz</h3>
+                    <p>
+                        Artisan pizzas crafted with passion and the finest ingredients.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <!-- App Store Buttons -->
+                    <h3 style="margin-top: 20px;">Download Our App</h3>
+                    <div class="app-buttons">
+                        <a href="https://www.apple.com/app-store/" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="https://play.google.com/store/games?hl=en" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>Play Store</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/Franchise/franchise.html">Franchise Info</a></li>
+                        <li><a href="/Gallery/gallery.html">Gallery</a></li>
+                        <li><a href="#" id="menuDownloadBtn">Menu Download</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>More Links</h3>
+                    <ul>
+                        <li><a href="/Forms/contact.html">Contact Us</a></li>
+                        <li><a href="/Forms/complain.html">Complain</a></li>
+                        <li><a href="/Forms/feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="contact-links">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i><a
+                                href="https://www.google.com/maps/search/pizza+max+locations/@24.973379,66.9502016,12z?entry=ttu&g_ep=EgoyMDI5MDkwMi4wIKXMDSoASAFQAw%3D%3D"
+                                target="_blank" style="text-decoration: none; color: inherit"> Store Location</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:1234567890" style="text-decoration: none; color: inherit">
+                                (123) 456-7890
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i><a href="mailto:info@shalepizzazz.com"
+                                style="text-decoration: none; color: inherit">
+                                info@shalepizzazz.com
+                            </a>
+                        </li>
+                    </ul>
+                    <h3 style="margin-top: 20px">Hours</h3>
+                    <ul class="timing">
+                        <li>Monday - Thursday: 11am - 10pm</li>
+                        <li>Friday - Saturday: 11am - 11pm</li>
+                        <li>Sunday: 12pm - 9pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Shale_Pizzazzz Pizza. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/Home/script.js"> </script>
+
+</body>
+
+</html>
